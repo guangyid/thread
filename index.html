@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="THREAD: Joint 2D-3D Generation of Egocentric Hand-Object Interactions">
+    <meta name="keywords" content="Human-Object Interaction, 3D Interaction">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>THREAD: Joint 2D-3D Generation of Egocentric Hand-Object Interactions</title>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"> -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <style>
+        /* 样式与之前的示例相同，用于控制表格布局和尺寸 */
+        body { font-family: sans-serif; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: center;
+            vertical-align: middle;
+            padding: 8px;
+        }
+        tr { height: 250px; }
+        .col-text { width: 15%; }
+        .col-model { width: 13%; }
+        .col-image { width: 10%; }
+        model-viewer, img {
+            width: 100%;
+            object-fit: contain; /* 使用 contain 保证模型或图片完整显示 */
+        }
+        input[type="text"] {
+            width: 95%;
+            padding: 5px;
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.1/model-viewer.min.js"></script>
+    
+    <style>
+        .overline {
+            text-decoration: overline;
+        }
+        h2 {
+            text-align: center;
+        }
+        p {
+            text-align: justify;
+        }
+        .render_wrapper_small {
+			      position: relative;
+            height: 200px;
+         }
+         .render_wrapper {
+            position: relative;
+            max-height: 400px;
+            height: auto;
+            width: auto;
+        }
+        .render_wrapper_relative {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            height: auto;
+        }
+        .render_wrapper_relative>img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 3/1;
+          object-fit: contain;
+          margin: 0 auto;
+        }
+        .render_div {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        #interpolation-image-wrapper-car{
+            text-align: center;
+        }
+        #interpolation-image-wrapper-chair{
+            text-align: center;
+        }
+        .nested-columns {
+            margin-bottom: 0 !important;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <h1 class="title is-1 publication-title">
+                  <span style="color: rgb(255, 0, 0);">THREAD</span>: Joint 2D-3D Generation of Egocentric Hand-Object Interactions
+                <div class="is-size-5 publication-authors">
+                  <!-- <span class="author-block">
+                    Authors anonymized
+                  </span>                   -->
+                  <span class="author-block">
+                    <a href="https://guangyid.github.io/thread">Guangyi Han</a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://tiaotiao11-22.github.io/wzhai/">Wei Zhai</a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://yyvhang.github.io">Yuhang Yang</a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://guangyid.github.io/thread">Zining Wang</a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=K7rTHNcAAAAJ">Yang Cao</a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=gDnBC1gAAAAJ">Zheng-Jun Zha</a>,
+                  </span>
+                </div>
+                <div class="is-size-5 publication-authors">
+                  <span class="author-block">University of Science and Technology of China</span>
+                </div>    
+                <div class="column has-text-centered">
+                  <div class="publication-links">
+                    <!-- PDF Link. -->
+                    <span class="link-block">
+                      <a href="https://arxiv.org/"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="ai ai-arxiv"></i>
+                        </span>
+                        <span>arXiv(coming soon)</span>
+                      </a>
+                    </span>
+                    <!-- Video Link. -->
+                    <!-- <span class="link-block">
+                      <a href=""
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fab fa-youtube"></i>
+                        </span>
+                        <span>Video</span>
+                      </a>
+                    </span> -->
+                    <!-- Code Link. -->
+                    <span class="link-block">
+                      <a href="https://guangyid.github.io/thread"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fab fa-github"></i>
+                        </span>
+                        <span>Code(coming soon)</span>
+                        </a>
+                    </span>
+                    <!-- Dataset Link.
+                    <span class="link-block">
+                      <a href="https://guangyid.github.io/thread"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="far fa-images"></i>
+                        </span>
+                        <span>Data</span>
+                        </a> -->
+                  </div>
+      
+                </div>            
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+
+
+
+</body>
+
+<footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <a class="icon-link"
+            href="https://arxiv.org/">
+          <i class="fas fa-file-pdf"></i>
+        </a>
+        <a class="icon-link" href="https://guangyid.github.io/thread/" class="external-link" disabled>
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+              Source code mainly borrowed from <a href="https://keunhong.com/">Keunhong Park</a>'s <a href="https://nerfies.github.io/">Nerfies website</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</html>
