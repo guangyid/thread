@@ -10,34 +10,180 @@
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <!-- <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"> -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
     <style>
-        /* 样式与之前的示例相同，用于控制表格布局和尺寸 */
-        body { font-family: sans-serif; }
-        table {
+        body {
+            font-family: sans-serif;
+        }
+        .ik-table-wrapper {
             width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            cursor: grab;
+            box-sizing: border-box;
+        }
+        .ik-table {
+            width: 980px;
+            max-width: none;
+            min-width: 980px;
             border-collapse: collapse;
             table-layout: fixed;
+            margin: 0 auto;
         }
-        th, td {
+        .ik-table caption {
+            caption-side: top;
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+            text-align: center;
+        }
+        .ik-table-caption-main {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .ik-table-caption-sub {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .ik-table th,
+        .ik-table td {
             border: 1px solid #dddddd;
             text-align: center;
             vertical-align: middle;
-            padding: 8px;
+            padding: 6px;
         }
-        tr { height: 250px; }
-        .col-text { width: 15%; }
-        .col-model { width: 13%; }
-        .col-image { width: 10%; }
-        model-viewer, img {
+        .ik-table tbody tr {
+            height: 220px;
+        }
+        .ik-table th {
+            background: #f7f7f7;
+            font-weight: 600;
+        }
+        .ik-header-title {
+            display: block;
+            font-weight: 700;
+        }
+        .ik-header-note {
+            display: block;
+            margin-top: 0.25rem;
+            color: #666666;
+            font-size: 0.82rem;
+            font-weight: 400;
+            line-height: 1.35;
+        }
+        .ik-cell-content {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .ik-media-shell {
             width: 100%;
-            object-fit: contain; /* 使用 contain 保证模型或图片完整显示 */
+            height: 135px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
         }
-        input[type="text"] {
-            width: 95%;
-            padding: 5px;
+        .ik-media-shell img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #ffffff;
         }
-
+        .ik-cell-label {
+            margin: 0;
+            font-size: 0.72rem;
+            text-align: center;
+            word-break: break-word;
+            line-height: 1.25;
+        }
+        .ik-cell-label a {
+            color: hsl(204, 86%, 53%);
+        }
+        .paper-module-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .paper-module {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+        .paper-module-frame {
+            width: 100%;
+            padding: 1.75rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            box-sizing: border-box;
+        }
+        .paper-module-title {
+            margin: 0 0 1.25rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .paper-figure-list {
+            display: grid;
+            gap: 2rem;
+        }
+        .paper-figure {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .paper-figure-subtitle {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-align: center;
+        }
+        .paper-figure-frame {
+            width: 100%;
+            margin: 0 auto;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        .paper-figure-slot {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            box-sizing: border-box;
+        }
+        .paper-figure-media {
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #ffffff;
+            width: 100%;
+        }
+        .paper-figure-media img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            background: #ffffff;
+        }
+        .paper-figure-caption {
+            margin: 0;
+            color: #3d3d3d;
+            font-size: 1rem;
+            line-height: 1.45;
+            text-align: justify;
+        }
     </style>
 
     <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -46,8 +192,6 @@
     <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.1/model-viewer.min.js"></script>
-    
     <style>
         .overline {
             text-decoration: overline;
@@ -189,8 +333,13 @@
         </div>
     </section>
 
-
-
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div id="png-modules-root"></div>
+        </div>
+    </section>
+    <script type="module" src="./static/js/assets-png-gallery.js?v=20260413-ikfix2"></script>
+    <script type="module" src="./static/js/ik-table.js?v=20260413-ikfix2"></script>
 
 </body>
 
