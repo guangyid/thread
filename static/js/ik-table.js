@@ -1,3 +1,5 @@
+import { mountObjInlineViewer } from './obj-inline-viewer.js';
+
 const IK_COLUMNS = [
   { key: 'inputFrame', label: 'Input Frame' },
   { key: 'targetFrame', label: 'Target Frame' },
@@ -82,6 +84,9 @@ function createCellContent(row, column) {
   const previewName = row.previews[column.key];
   const fileUrl = assetUrl(row, fileName);
   const previewUrl = assetUrl(row, previewName);
+  const lowerFileName = fileName.toLowerCase();
+  const isObjAsset = fileName.toLowerCase().endsWith('.obj');
+  const isGlbAsset = lowerFileName.endsWith('.glb');
 
   const wrapper = document.createElement('div');
   wrapper.className = 'ik-cell-content';
@@ -89,12 +94,35 @@ function createCellContent(row, column) {
   const shell = document.createElement('div');
   shell.className = 'ik-media-shell';
 
-  const previewLink = createLink(fileUrl, fileName);
-  const img = document.createElement('img');
-  img.src = previewUrl;
-  img.alt = `${row.label} ${column.label}`;
-  previewLink.replaceChildren(img);
-  shell.appendChild(previewLink);
+  if (isObjAsset) {
+    const viewer = document.createElement('div');
+    viewer.className = 'ik-inline-viewer-host ik-interactive-media';
+    shell.appendChild(viewer);
+    mountObjInlineViewer(viewer, fileUrl, `${row.label} ${column.label}`);
+  } else if (isGlbAsset) {
+    const modelViewer = document.createElement('model-viewer');
+    modelViewer.className = 'ik-model-viewer ik-interactive-media';
+    modelViewer.src = fileUrl;
+    modelViewer.alt = `${row.label} ${column.label}`;
+    modelViewer.setAttribute('camera-controls', '');
+    modelViewer.setAttribute('auto-rotate', '');
+    modelViewer.setAttribute('auto-rotate-delay', '0');
+    modelViewer.setAttribute('rotation-per-second', '18deg');
+    modelViewer.setAttribute('exposure', '0.9');
+    modelViewer.setAttribute('shadow-intensity', '0.9');
+    modelViewer.setAttribute('camera-orbit', '45deg 70deg 85%');
+    modelViewer.setAttribute('min-camera-orbit', 'auto auto 55%');
+    modelViewer.setAttribute('max-camera-orbit', 'auto auto 180%');
+    modelViewer.setAttribute('interaction-prompt', 'none');
+    shell.appendChild(modelViewer);
+  } else {
+    const previewLink = createLink(fileUrl, fileName);
+    const img = document.createElement('img');
+    img.src = previewUrl;
+    img.alt = `${row.label} ${column.label}`;
+    previewLink.replaceChildren(img);
+    shell.appendChild(previewLink);
+  }
 
   const label = document.createElement('p');
   label.className = 'ik-cell-label';
@@ -110,6 +138,9 @@ function enableDragScroll(container) {
   let startScrollLeft = 0;
 
   container.addEventListener('mousedown', (event) => {
+    if (event.target.closest('.ik-interactive-media')) {
+      return;
+    }
     isPointerDown = true;
     startX = event.pageX;
     startScrollLeft = container.scrollLeft;
@@ -125,6 +156,9 @@ function enableDragScroll(container) {
 
   container.addEventListener('mousemove', (event) => {
     if (!isPointerDown) {
+      return;
+    }
+    if (event.target.closest('.ik-interactive-media')) {
       return;
     }
     const delta = event.pageX - startX;

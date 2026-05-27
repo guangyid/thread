@@ -2,6 +2,11 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
+body > .hero:first-of-type .hero-body {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+}
+
 
 .footer .icon-link {
     font-size: 25px;
@@ -48,11 +53,13 @@ body {
 }
 
 .publication-title {
+    margin-bottom: 2.4rem !important;
     font-family: 'Google Sans', sans-serif;
 }
 
 .publication-authors {
     font-family: 'Google Sans', sans-serif;
+    margin-bottom: 0.5rem;
 }
 
 .publication-venue {
@@ -154,4 +161,32 @@ body {
 }
 #interpolation-image-wrapper img {
   border-radius: 5px;
+}
+
+.paper-sections {
+  padding-top: 0.25rem;
+}
+
+.paper-module-title {
+  margin-bottom: 0.9rem;
+  font-size: 1.55rem;
+}
+
+@media screen and (max-width: 768px) {
+  body > .hero:first-of-type .hero-body {
+    padding-top: 1.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .publication-title {
+    margin-bottom: 1.75rem !important;
+  }
+
+  .paper-sections {
+    padding-top: 0;
+  }
+
+  .paper-module-title {
+    font-size: 1.35rem;
+  }
 }
