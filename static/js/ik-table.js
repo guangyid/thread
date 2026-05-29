@@ -1,13 +1,14 @@
-import { mountObjInlineViewer } from './obj-inline-viewer.js';
+import { mountInlineAssetViewer } from './inline-asset-viewer.js?v=20260528-camview1';
+import { getViewerPreset } from './ik-viewer-presets.js?v=20260528-camview1';
 
 const IK_COLUMNS = [
-  { key: 'inputFrame', label: 'Input Frame' },
-  { key: 'targetFrame', label: 'Target Frame' },
-  { key: 'manoFit', label: 'MANO Fit' },
-  { key: 'singleIk', label: 'Single IK Result' },
-  { key: 'refinedIk', label: 'Refined IK Result' },
-  { key: 'predMask', label: 'Predicted Mask Mesh' },
-  { key: 'gtMask', label: 'Ground-Truth Mask Mesh' },
+  { key: 'inputFrame', label: 'Input RGB' },
+  { key: 'targetFrame', label: 'Target RGB' },
+  { key: 'predMask', label: 'Direct MANO' },
+  { key: 'singleIk', label: 'Ours-PC (Single)' },
+  { key: 'refinedIk', label: 'Ours-PC (Refine)' },
+  { key: 'manoFit', label: 'PC-Fitting (Iter)' },
+  { key: 'gtMask', label: 'GT HOI' },
 ];
 
 const IK_ROWS = [
@@ -61,15 +62,6 @@ function assetUrl(row, fileName) {
   return `${row.folder}/${fileName}`;
 }
 
-function createLink(url, text) {
-  const link = document.createElement('a');
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = text;
-  return link;
-}
-
 function createHeaderCell(column) {
   const th = document.createElement('th');
   const title = document.createElement('span');
@@ -85,8 +77,8 @@ function createCellContent(row, column) {
   const fileUrl = assetUrl(row, fileName);
   const previewUrl = assetUrl(row, previewName);
   const lowerFileName = fileName.toLowerCase();
-  const isObjAsset = fileName.toLowerCase().endsWith('.obj');
-  const isGlbAsset = lowerFileName.endsWith('.glb');
+  const is3dAsset = lowerFileName.endsWith('.obj') || lowerFileName.endsWith('.glb');
+  const preset = getViewerPreset(row.label, column.key);
 
   const wrapper = document.createElement('div');
   wrapper.className = 'ik-cell-content';
@@ -94,41 +86,19 @@ function createCellContent(row, column) {
   const shell = document.createElement('div');
   shell.className = 'ik-media-shell';
 
-  if (isObjAsset) {
+  if (is3dAsset) {
     const viewer = document.createElement('div');
     viewer.className = 'ik-inline-viewer-host ik-interactive-media';
     shell.appendChild(viewer);
-    mountObjInlineViewer(viewer, fileUrl, `${row.label} ${column.label}`);
-  } else if (isGlbAsset) {
-    const modelViewer = document.createElement('model-viewer');
-    modelViewer.className = 'ik-model-viewer ik-interactive-media';
-    modelViewer.src = fileUrl;
-    modelViewer.alt = `${row.label} ${column.label}`;
-    modelViewer.setAttribute('camera-controls', '');
-    modelViewer.setAttribute('auto-rotate', '');
-    modelViewer.setAttribute('auto-rotate-delay', '0');
-    modelViewer.setAttribute('rotation-per-second', '18deg');
-    modelViewer.setAttribute('exposure', '0.9');
-    modelViewer.setAttribute('shadow-intensity', '0.9');
-    modelViewer.setAttribute('camera-orbit', '45deg 70deg 85%');
-    modelViewer.setAttribute('min-camera-orbit', 'auto auto 55%');
-    modelViewer.setAttribute('max-camera-orbit', 'auto auto 180%');
-    modelViewer.setAttribute('interaction-prompt', 'none');
-    shell.appendChild(modelViewer);
+    mountInlineAssetViewer(viewer, fileUrl, `${row.label} ${column.label}`, preset);
   } else {
-    const previewLink = createLink(fileUrl, fileName);
     const img = document.createElement('img');
     img.src = previewUrl;
     img.alt = `${row.label} ${column.label}`;
-    previewLink.replaceChildren(img);
-    shell.appendChild(previewLink);
+    shell.appendChild(img);
   }
 
-  const label = document.createElement('p');
-  label.className = 'ik-cell-label';
-  label.appendChild(createLink(fileUrl, fileName));
-
-  wrapper.append(shell, label);
+  wrapper.appendChild(shell);
   return wrapper;
 }
 

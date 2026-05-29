@@ -7,8 +7,6 @@
     <meta name="keywords" content="Human-Object Interaction, 3D Interaction">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>THREAD: Joint 2D-3D Generation of Egocentric Hand-Object Interactions</title>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <!-- <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"> -->
     <style>
@@ -53,18 +51,23 @@
             border: 1px solid #dddddd;
             text-align: center;
             vertical-align: middle;
-            padding: 6px;
+            padding: 3px;
         }
         .ik-table tbody tr {
-            height: 220px;
+            height: 150px;
         }
         .ik-table th {
             background: #f7f7f7;
             font-weight: 600;
         }
         .ik-header-title {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.8em;
             font-weight: 700;
+            text-align: center;
+            line-height: 1.3;
         }
         .ik-header-note {
             display: block;
@@ -79,11 +82,11 @@
             height: 100%;
             flex-direction: column;
             justify-content: center;
-            gap: 0.75rem;
+            gap: 0.2rem;
         }
         .ik-media-shell {
             width: 100%;
-            height: 135px;
+            height: 96px;
             overflow: hidden;
             border-radius: 8px;
             background: #ffffff;
@@ -100,13 +103,6 @@
         .ik-inline-viewer {
             width: 100%;
             height: 100%;
-        }
-        .ik-model-viewer {
-            width: 100%;
-            height: 100%;
-            display: block;
-            background: radial-gradient(circle at top, #ffffff 0%, #f4f4f4 100%);
-            --poster-color: transparent;
         }
         .ik-inline-viewer {
             position: relative;
@@ -188,7 +184,7 @@
         .paper-figure-subtitle {
             margin: 0;
             font-size: 1.15rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.04em;
             text-align: center;
         }
@@ -226,6 +222,9 @@
             font-size: 1rem;
             line-height: 1.45;
             text-align: justify;
+            font-family: "Helvetica Neue", "Segoe UI", Arial, "Noto Sans", sans-serif;
+            font-kerning: normal;
+            letter-spacing: 0;
         }
     </style>
 
@@ -299,7 +298,7 @@
             <div class="columns is-centered">
               <div class="column has-text-centered">
                 <h1 class="title is-1 publication-title">
-                  <span style="color: rgb(255, 0, 0);">THREAD</span>: Joint 2D-3D Generation of Egocentric Hand-Object Interactions
+                  THREAD: Joint 2D-3D Generation of Egocentric Hand-Object Interactions
                 </h1>
                 <div class="is-size-5 publication-authors">
                   <!-- <span class="author-block">
@@ -321,7 +320,7 @@
                     <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=K7rTHNcAAAAJ">Yang Cao</a>,
                   </span>
                   <span class="author-block">
-                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=gDnBC1gAAAAJ">Zheng-Jun Zha</a>,
+                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=gDnBC1gAAAAJ">Zheng-Jun Zha</a>
                   </span>
                 </div>
                 <div class="is-size-5 publication-authors">
@@ -382,8 +381,22 @@
             <div id="png-modules-root"></div>
         </div>
     </section>
-    <script type="module" src="./static/js/assets-png-gallery.js?v=20260413-ikfix2"></script>
-    <script type="module" src="./static/js/ik-table.js?v=20260413-ikfix2"></script>
+
+    <section class="section" id="BibTeX">
+        <div class="container is-max-desktop content">
+            <h2 class="title">BibTeX</h2>
+            <pre><code>@misc{xxxx,
+  title={THREAD: Joint 2D-3D Generation of Egocentric Hand-Object Interactions},
+  author={Guangyi Han and Wei Zhai and Yuhang Yang and Zining Wang and Yang Cao and Zheng-Jun Zha},
+  year={2026},
+  howpublished={Project page},
+  url={https://guangyid.github.io/thread/}
+}</code></pre>
+        </div>
+    </section>
+
+    <script type="module" src="./static/js/assets-png-gallery.js?v=20260528-layout3"></script>
+    <script type="module" src="./static/js/ik-table.js?v=20260528-camview1"></script>
 
 </body>
 

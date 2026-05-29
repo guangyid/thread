@@ -8,7 +8,7 @@ const PAPER_MODULES = [
         alt: 'Motivation figure',
         maxWidth: '960px',
         caption:
-          'Conventional cascaded pipelines break down when future hand-object interactions must be synthesized from initial observations and target states: 2D-first generation introduces anatomical artifacts and spatial drift, while 3D-first generation often violates scene geometry. <strong>THREAD</strong> closes this gap by coupling heatmaps, contact cues, dense 3D rendering, and visual imagination in a unified loop.',
+          'Future hand-object interaction prediction requires the target image, hand pose, and object geometry to remain consistent with one another. Existing pipelines often emphasize either 2D appearance or 3D reconstruction, which can lead to mismatched contacts, unstable hand geometry, or weak image-geometry alignment. <strong>THREAD</strong> addresses this setting by jointly modeling interaction heatmaps, contact cues, image synthesis, and 3D hand-object reconstruction.',
       },
     ],
   },
@@ -21,14 +21,14 @@ const PAPER_MODULES = [
         alt: 'Method overview',
         maxWidth: '960px',
         caption:
-          'Overall framework of <strong>THREAD</strong>. A semantic-prior cold-start module predicts interaction heatmaps from the initial view and lifts them into 3D contact cues; the 2D branch synthesizes the target image and extracts spatial interaction priors; the 3D branch predicts point-cloud hand motion and converts it into parametric meshes through <strong>IK</strong>. Blue denotes the object, red the left hand, and green the right hand.',
+          'Overview of <strong>THREAD</strong>. Given an input observation and a target state, the model predicts interaction heatmaps, lifts them to 3D contact cues, synthesizes the target image, and recovers hand meshes through IK. Blue denotes the object, red the left hand, and green the right hand.',
       },
       {
         file: './assets/method2.png',
         alt: 'Method details',
         maxWidth: '920px',
         caption:
-          'Detailed design of the dual-prior hotspot extraction and semantic inverse kinematics modules. The semantic-prior path predicts interaction and occlusion maps for cold start, the generative-prior path extracts spatial interaction heatmaps from the diffusion decoder, and the semantic anchor-based analytical <strong>IK</strong> pipeline recovers MANO parameters from predicted point clouds.',
+          'Details of the hotspot extraction and inverse kinematics modules. The semantic-prior branch predicts interaction and occlusion cues from the input, the generative-prior branch extracts spatial cues from the generated image, and the <strong>IK</strong> module converts predicted point clouds into MANO parameters.',
       },
     ],
   },
@@ -42,23 +42,7 @@ const PAPER_MODULES = [
         alt: 'ARCTIC qualitative results',
         maxWidth: '980px',
         caption:
-          'Qualitative results on the ARCTIC dataset. <strong>THREAD</strong> is compared with HOIDiff, a BimArt baseline, Afford-diff, and CosHand.',
-      },
-      {
-        subtitle: 'Sequence Generation',
-        file: './assets/seq_results.png',
-        alt: 'Pose estimation comparison',
-        maxWidth: '980px',
-        caption:
-          'Comparison of hand pose estimation and refinement strategies. From left to right: input RGB at <em>t0</em>, Direct-MANO, Ours-PC (Single), Ours-PC (Refine), PC-Fitting (Iter), ground truth, and target RGB at <em>t1</em>.',
-      },
-      {
-        subtitle: 'Generalization to In-the-Wild Scenarios',
-        file: './assets/wild_results.png',
-        alt: 'WildO2 qualitative results',
-        maxWidth: '980px',
-        caption:
-          'Qualitative results on the WildO2 dataset, showing joint 2D and 3D generation for in-the-wild interactions with a box and an iron rod.',
+          'Examples on the ARCTIC dataset, comparing <strong>THREAD</strong> with HOIDiff, BimArt, Afford-diff, and CosHand in both generated appearance and recovered hand-object structure.',
       },
       {
         type: 'slot',
@@ -66,7 +50,23 @@ const PAPER_MODULES = [
         subtitle: 'IK Ablation',
         maxWidth: '100%',
         caption:
-          'Qualitative comparison of different hand pose estimation and refinement strategies, where <strong>PC</strong> means Point Cloud. From left to right: (a) Input RGB at <em>t0</em>, (b) Direct-MANO: direct MANO parameter prediction, (c) Ours-PC (Single): single-step analytical IK from semantic point clouds, (d) Ours-PC (Refine): refinement based on single-step initialization, (e) PC-Fitting (Iter): iterative optimization without single-step initialization, (f) Ground Truth (GT), and (g) Target RGB at <em>t1</em>.',
+          'Comparison of different hand pose estimation and refinement strategies, where <strong>PC</strong> means Point Cloud. From left to right: (a) Input RGB at <em>t0</em>, (b) Target RGB at <em>t1</em>, (c) <code>Direct MANO</code>: direct MANO parameter prediction, (d) <code>Ours-PC (Single)</code>: single-step analytical IK from semantic point clouds, (e) <code>Ours-PC (Refine)</code>: refinement based on single-step initialization, (f) <code>PC-Fitting (Iter)</code>: iterative optimization without single-step initialization, and (g) <code>GT HOI</code>: ground-truth hand-object interaction mesh.',
+      },
+      {
+        subtitle: 'Sequence Generation',
+        file: './assets/seq_results.png',
+        alt: 'Pose estimation comparison',
+        maxWidth: '980px',
+        caption:
+          'Sequence generation on ARCTIC. These examples are produced by recursively chaining multiple predicted two-frame transitions, yielding longer hand-object interaction sequences.',
+      },
+      {
+        subtitle: 'Generalization to In-the-Wild Scenarios',
+        file: './assets/wild_results.png',
+        alt: 'WildO2 qualitative results',
+        maxWidth: '980px',
+        caption:
+          'Results on WildO2, illustrating joint 2D and 3D generation for in-the-wild hand-object interactions beyond the ARCTIC setting.',
       },
     ],
   },
